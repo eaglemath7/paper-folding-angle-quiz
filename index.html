@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>종이접기 각도 퀴즈</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="종이접기 화면">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">종이를 접었다 펴며 각을 찾아요</p>
+            <h1>종이접기 각도 퀴즈</h1>
+          </div>
+          <div class="brand-panel">
+            <img class="brand-logo" src="assets/eagle-math-logo.png" alt="독수리 수학학원 로고" />
+          </div>
+        </header>
+
+        <section class="question-strip" aria-label="문제">
+          <div class="meta-row">
+            <span id="shapeName">정사각형</span>
+            <span id="difficulty">기본</span>
+            <span id="categoryName">문항분류: 기본</span>
+          </div>
+          <h2 id="questionText">별표 각은 몇 도일까요?</h2>
+          <p id="stepText" class="step-text">접기 버튼을 눌러 접는 선을 확인해 보세요.</p>
+          <div class="filter-group" aria-label="문제 범위">
+            <button class="chip active" data-pool="basic" type="button">기본</button>
+            <button class="chip" data-pool="regular" type="button">정다각형</button>
+            <button class="chip" data-pool="quad" type="button">사각형</button>
+            <button class="chip" data-pool="challenge" type="button">도전</button>
+          </div>
+        </section>
+
+        <div class="stage-wrap">
+          <svg id="foldStage" viewBox="0 0 720 520" role="img" aria-label="접기 도형"></svg>
+        </div>
+
+        <div class="controls" aria-label="접기 조작">
+          <button class="text-button" id="hintBtn" type="button">힌트</button>
+          <button class="action-button" id="foldBtn" type="button" title="접어보기" aria-label="접어보기">
+            접어보기
+          </button>
+          <button class="action-button" id="unfoldBtn" type="button" title="펼쳐보기" aria-label="펼쳐보기">
+            펼쳐보기
+          </button>
+        </div>
+
+        <section class="answer-dock" aria-label="정답 입력">
+          <form id="answerForm" class="answer-form" autocomplete="off">
+            <label class="answer-label" for="answerInput">각도 입력</label>
+            <div class="answer-row">
+              <input id="answerInput" class="answer-input" inputmode="numeric" type="text" placeholder="예: 45" aria-label="각도 입력" />
+              <span class="degree-mark">°</span>
+              <button class="check-button" id="checkBtn" type="submit" title="정답 확인" aria-label="정답 확인">✓</button>
+              <button class="next-icon-button" id="nextBtn" type="button" title="다음 문제" aria-label="다음 문제">➜</button>
+            </div>
+          </form>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+        </section>
+      </section>
+
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
