@@ -13,6 +13,10 @@ const hintBtn = document.querySelector("#hintBtn");
 const nextBtn = document.querySelector("#nextBtn");
 const chips = document.querySelectorAll(".chip");
 
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
 const TAU = Math.PI * 2;
 let currentPool = "basic";
 let currentProblem = null;
@@ -640,7 +644,7 @@ function renderProblem() {
       : `${currentProblem.foldType.label} 문제예요. 접은 선이 어떤 각을 만들었는지 살펴보세요.`;
   feedback.textContent = "접기 보기를 눌러 접히는 모습을 확인하세요.";
   drawProblem("open");
-  answerInput.focus();
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
 
 function checkAnswer(value) {
